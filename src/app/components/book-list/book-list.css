@@ -1,0 +1,18 @@
+.book-list {
+  display: flex;
+  margin: 10px;
+  gap: 15px;
+}
+.book-card {
+  padding: 8px;
+  width: 20%;
+  box-shadow: 10px 5px 5px #cccccc96;
+}
+
+.chip-available {
+  --mat-chip-elevated-container-color: green;
+}
+
+.chip-not-available {
+  --mat-chip-elevated-container-color: red;
+}

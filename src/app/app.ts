@@ -1,9 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { BookList } from "./components/book-list/book-list";
+import { MatToolbar } from '@angular/material/toolbar';
+import { MatIconModule } from "@angular/material/icon";
+import { MatIconButton } from '@angular/material/button';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [BookList, MatToolbar, MatIconModule, MatIconButton],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
