@@ -4,46 +4,24 @@ import { FormsModule } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { BookItem } from '../book-item/book-item';
 import { MatCheckbox } from '@angular/material/checkbox';
+import { BookService } from '../../services/book';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-book-list',
-  imports: [FormsModule, BookItem, MatCheckbox],
+  imports: [FormsModule, BookItem, MatCheckbox, AsyncPipe],
   templateUrl: './book-list.html',
   styleUrl: './book-list.css',
 })
 export class BookList {
   public showAvailableOnly: boolean = false;
   private snackBar = inject(MatSnackBar);
+  private bookService = inject(BookService);
 
-  public books: Book[] = [
-    {
-      id: 1,
-      title: '1984',
-      author: 'George Orwell',
-      category: 'Roman',
-      year: 1949,
-      available: true,
-    },
-    {
-      id: 2,
-      title: 'Clean Code',
-      author: 'Robert C. Martin',
-      category: 'Informatique',
-      year: 2008,
-      available: true,
-    },
-    {
-      id: 3,
-      title: 'Le Petit Prince',
-      author: 'Antoine de Saint-Exupéry',
-      category: 'Enfant',
-      year: 1943,
-      available: false,
-    },
-  ];
+  public books$ = this.bookService.books$;
 
   public deleteBook(book: Book) {
-    this.books = this.books.filter((b) => b.id !== book.id);
+    this.bookService.deleteBook(book);
     this.snackBar.open('Livre supprimé');
   }
 }

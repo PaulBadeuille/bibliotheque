@@ -1,4 +1,6 @@
-<p>Total livres : {{ books.length }}</p>
+@let books = books$ | async;
+
+<p>Total livres : {{ books?.length }}</p>
 
 <mat-checkbox [(ngModel)]="showAvailableOnly"
   >Afficher uniquement les livres disponibles</mat-checkbox
@@ -8,8 +10,7 @@
     @if (!showAvailableOnly || book.available) {
       <app-book-item [book]="book" (delete)="deleteBook($event)"></app-book-item>
     }
+  } @empty {
+    <p>Aucun livre dans la bibliothèque</p>
   }
 </div>
-@if (books.length === 0) {
-  <p>Aucun livre dans la bibliothèque</p>
-}

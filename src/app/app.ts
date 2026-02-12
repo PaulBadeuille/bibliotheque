@@ -6,6 +6,7 @@ import { MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { BookForm } from './components/book-form/book-form';
 import { Book } from './book';
+import { BookService } from './services/book';
 
 @Component({
   selector: 'app-root',
@@ -15,16 +16,16 @@ import { Book } from './book';
 })
 export class App {
   private dialog = inject(MatDialog);
+  private bookService = inject(BookService);
 
   public openAddDialog() {
     const dialogRef = this.dialog.open(BookForm, {
       width: '400px',
     });
 
-    dialogRef.afterClosed().subscribe((book: Book) => {
+    dialogRef.afterClosed().subscribe((book: Omit<Book, 'id'>) => {
       if (book) {
-        // TODO: Ajouter le livre à la liste
-        console.log(book);
+        this.bookService.addBook(book);
       }
     });
   }
