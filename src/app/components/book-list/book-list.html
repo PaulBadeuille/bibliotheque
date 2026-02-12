@@ -1,22 +1,15 @@
+<p>Total livres : {{ books.length }}</p>
+
 <mat-checkbox [(ngModel)]="showAvailableOnly"
   >Afficher uniquement les livres disponibles</mat-checkbox
 >
 <div class="book-list">
   @for (book of books; track book.id) {
     @if (!showAvailableOnly || book.available) {
-      <mat-card class="book-card">
-        <mat-card-title>{{ book.title }}</mat-card-title>
-        <mat-card-subtitle>{{ book.author }}</mat-card-subtitle>
-        <mat-chip-set>
-          <mat-chip>{{ book.category }}</mat-chip>
-          <mat-chip [ngClass]="book.available ? 'chip-available' : 'chip-not-available'">
-            {{ book.available ? 'Disponible' : 'Emprunté' }}
-          </mat-chip>
-        </mat-chip-set>
-        <button mat-icon-button color="warn" (click)="deleteBook(book)">
-          <mat-icon>delete</mat-icon>
-        </button>
-      </mat-card>
+      <app-book-item [book]="book" (delete)="deleteBook($event)"></app-book-item>
     }
   }
 </div>
+@if (books.length === 0) {
+  <p>Aucun livre dans la bibliothèque</p>
+}

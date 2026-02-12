@@ -1,25 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { Book } from '../../book';
-import { CommonModule } from '@angular/common';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCheckboxModule } from '@angular/material/checkbox';
 import { FormsModule } from '@angular/forms';
-import { MatCardModule } from '@angular/material/card';
-import { MatChipsModule } from '@angular/material/chips';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { BookItem } from '../book-item/book-item';
+import { MatCheckbox } from '@angular/material/checkbox';
 
 @Component({
   selector: 'app-book-list',
-  imports: [
-    FormsModule,
-    MatIconModule,
-    MatButtonModule,
-    MatCheckboxModule,
-    MatCardModule,
-    MatChipsModule,
-    CommonModule,
-  ],
+  imports: [FormsModule, BookItem, MatCheckbox],
   templateUrl: './book-list.html',
   styleUrl: './book-list.css',
 })

@@ -1,0 +1,15 @@
+@if (book) {
+  <mat-card class="book-card">
+    <mat-card-title>{{ book.title }}</mat-card-title>
+    <mat-card-subtitle>{{ book.author }}</mat-card-subtitle>
+    <mat-chip-set>
+      <mat-chip>{{ book.category }}</mat-chip>
+      <mat-chip [ngClass]="book.available ? 'chip-available' : 'chip-not-available'">
+        {{ book.available ? 'Disponible' : 'Emprunté' }}
+      </mat-chip>
+    </mat-chip-set>
+    <button mat-icon-button color="warn" (click)="onDelete()">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </mat-card>
+}
